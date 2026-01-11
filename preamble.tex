@@ -1,0 +1,200 @@
+% ----------------------------------------------------------------------------
+% Author:    	Michał Jędrzejczyk
+% ----------------------------------------------------------------------------
+% File Name:    preambleMJ.tex
+% Description:  preamble for my latex projects
+% ----------------------------------------------------------------------------
+
+% --------------------------------- ENCODING ---------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english, main=polish]{babel}
+\usepackage{anyfontsize}
+
+% --------------------------------- GEOMETRY ---------------------------------
+\usepackage{geometry}
+\usepackage{fancyhdr}
+
+% ----------------------------------- UTIL ----------------------------------
+\usepackage[dvipsnames, table]{xcolor}
+\usepackage{titling}
+\usepackage{blindtext}
+\usepackage{csvsimple}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\tab}{\hspace{10mm}}
+\newcommand{\dbnl}{\vspace{5mm}\\}
+
+\newcommand{\setup}
+{
+    \newgeometry{margin=1in, includefoot, includehead}
+    \pagestyle{fancy}
+    \fancyhead[R]{\nouppercase{\leftmark}}
+    \lhead{\parbox[t]{0.49\textwidth}{\raggedright\nouppercase\rightmark\strut}}
+    \rhead{\parbox[t]{0.49\textwidth}{\raggedleft\nouppercase\leftmark\strut}}
+    \cfoot{\thepage}
+    \setlength{\headheight}{29pt}
+    \lstset{xleftmargin=0.22in}
+
+    % Default Paths
+    \graphicspath{{IMG/}{Headers/}}
+    \lstset{inputpath=SRC/}
+}
+
+\newcommand{\MakeCustomTitle}[7]
+{
+    % Args:
+    % 1: Title
+    % 2: Date
+    % 3: Author
+    % 4: Author Extra (ID)
+    % 5: Subtitle
+    % 6: Image Path
+    % 7: Institute
+    
+    \title{#1}
+    \author{#3\\#4}
+    \date{#2}
+
+    \thispagestyle{empty}
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{#6}
+    \end{figure}
+
+    \begin{center}
+        \Huge
+        \thetitle
+
+        \medskip
+
+        \large  
+        #5
+        
+        \medskip
+        \medskip
+        \medskip
+        \medskip
+        \medskip
+
+        \Large
+        \theauthor
+
+        \vfill
+        \normalsize
+        #7 \\
+        \MakeUppercase{\thedate}
+    \end{center}
+
+    \newpage
+}
+
+% ----------------------------------- MATH -----------------------------------
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage[locale=DE]{siunitx}
+
+\DeclareMathOperator\arctanh{arctanh}
+\DeclareSIUnit\voltpp{V\textsubscript{pp}}
+\DeclareSIUnit\dbm{dBm}
+
+% ------------------------------- ELECTRONICS --------------------------------
+\usepackage[siunitx]{circuitikz}
+
+% ---------------------------------- LAYOUT ----------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+
+% ------------------------------ CODE LISTINGS -------------------------------
+\usepackage{listings}
+
+\renewcommand{\lstlistingname}{Skrypt}
+
+\lstdefinestyle{mystyle}{
+% backgroundcolor=\color{gray!10!black},
+commentstyle=\color{OliveGreen},
+keywordstyle=\color{violet},
+% numberstyle=\tiny\color{gray!50!black},
+stringstyle=\color{orange!70!black},
+basicstyle=\ttfamily\scriptsize,
+breakatwhitespace=false,
+breaklines=true,
+captionpos=b,
+keepspaces=true,
+% numbers=left,
+% numbersep=5pt,
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+tabsize=2,
+escapeinside={<@}{@>},
+literate={ą}{{\k a}}1
+{Ą}{{\k A}}1
+{ż}{{\. z}}1
+{Ż}{{\. Z}}1
+{ź}{{\' z}}1
+{Ź}{{\' Z}}1
+{ć}{{\' c}}1
+{Ć}{{\' C}}1
+{ę}{{\k e}}1
+{Ę}{{\k E}}1
+{ó}{{\' o}}1
+{Ó}{{\' O}}1
+{ń}{{\' n}}1
+{Ń}{{\' N}}1
+{ś}{{\' s}}1
+{Ś}{{\' S}}1
+{ł}{{\l}}1
+{Ł}{{\L}}1
+{├}{|}1
+{─}{--}1
+{└}{+}1
+{│}{|}1
+}
+
+\lstdefinestyle{numbered}{
+% backgroundcolor=\color{gray!10!black},
+commentstyle=\color{OliveGreen},
+keywordstyle=\color{violet},
+numberstyle=\tiny\color{gray!50!black},
+stringstyle=\color{orange!70!black},
+basicstyle=\ttfamily\scriptsize,
+breakatwhitespace=false,
+breaklines=true,
+captionpos=b,
+keepspaces=true,
+numbers=left,
+numbersep=5pt,
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+tabsize=2,
+escapeinside={<@}{@>},
+literate={ą}{{\k a}}1
+{Ą}{{\k A}}1
+{ż}{{\. z}}1
+{Ż}{{\. Z}}1
+{ź}{{\' z}}1
+{Ź}{{\' Z}}1
+{ć}{{\' c}}1
+{Ć}{{\' C}}1
+{ę}{{\k e}}1
+{Ę}{{\k E}}1
+{ó}{{\' o}}1
+{Ó}{{\' O}}1
+{ń}{{\' n}}1
+{Ń}{{\' N}}1
+{ś}{{\' s}}1
+{Ś}{{\' S}}1
+{ł}{{\l}}1
+{Ł}{{\L}}1
+{├}{|}1
+{─}{--}1
+{└}{+}1
+{│}{|}1
+}
+
+\lstset{style=mystyle}

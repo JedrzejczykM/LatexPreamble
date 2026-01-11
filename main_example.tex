@@ -1,0 +1,39 @@
+\documentclass[12pt]{article}
+\input{preamble.tex}
+\setup
+
+\begin{document}
+
+\MakeCustomTitle
+{Title}
+{Date}
+{Author}
+{ID}
+{Subtitle}
+{exampleHeader.png}
+{Institute}
+
+\section{Introduction}
+\blindtext
+
+\section{Graphics Example}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{SDS00017.png}
+    \caption{Przykładowy zrzut oscyloskopu (Lorem Ipsum Graphics)}
+\end{figure}
+
+\newpage
+\section{Code Example}
+\lstinputlisting[
+    linerange={100-150},
+    firstnumber=1,
+    caption={example C++},
+    style=numbered,
+    language=C++
+]{gyro_main.cpp}
+
+\section{Conclusion}
+\blindtext
+
+\end{document}
